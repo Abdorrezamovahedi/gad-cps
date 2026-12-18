@@ -2,555 +2,1712 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>راهنمای استفاده از GAD CPS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d12">
+<meta name="description" content="راهنمای کامل استفاده از برنامه GAD CPS">
+<title>GAD CPS | راهنمای استفاده</title>
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-        :root {
-            --background: #080D13;
-            --panel: #121E2A;
-            --panel-light: #192A38;
-            --green: #31F58A;
-            --cyan: #35D9F5;
-            --text: #E5EDF3;
-            --muted: #9BAAB8;
-            --border: #263746;
-        }
+<style>
+:root {
+    --bg: #080d12;
+    --panel: #121e2b;
+    --panel-light: #162432;
+    --panel-dark: #0e1823;
+    --green: #35f58c;
+    --cyan: #38dafa;
+    --white: #f3f7fa;
+    --text: #a9b7c5;
+    --muted: #78899a;
+    --border: #293947;
+    --warning: #ffbf5b;
+}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
 
-        body {
-            font-family: 'Vazirmatn', sans-serif;
-            background: var(--background);
-            color: var(--text);
-            line-height: 2;
-            padding: 25px 15px;
-        }
+body {
+    font-family: "Vazirmatn", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 2.15;
+    overflow-x: hidden;
+}
 
-        .container {
-            width: 100%;
-            max-width: 850px;
-            margin: auto;
-        }
+::selection {
+    background: var(--green);
+    color: #07120c;
+}
 
-        /* Header */
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 15px 10px 25px;
-        }
+button {
+    font-family: inherit;
+}
 
-        .logo {
-            color: var(--green);
-            font-size: 38px;
-            font-weight: 800;
-            line-height: 1.5;
-            text-shadow: 0 0 18px rgba(49, 245, 138, 0.18);
-        }
+.progress {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 3px;
+    background: var(--green);
+    z-index: 9999;
+    box-shadow: 0 0 12px rgba(53,245,140,.4);
+}
 
-        .subtitle {
-            color: var(--cyan);
-            font-size: 15px;
-            font-weight: 700;
-        }
+/* هدر */
 
-        .subtitle span {
-            color: var(--green);
-            margin: 0 7px;
-        }
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,13,18,.93);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(56,218,250,.1);
+    transition: .3s;
+}
 
-        /* Introduction */
+.header.scrolled {
+    box-shadow: 0 8px 25px rgba(0,0,0,.3);
+}
 
-        .intro {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            padding: 22px;
-            margin-bottom: 25px;
-            text-align: center;
-        }
+.nav {
+    max-width: 1150px;
+    margin: auto;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
 
-        .intro h2 {
-            color: var(--cyan);
-            font-size: 19px;
-            margin-bottom: 10px;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--green);
+    font-size: 19px;
+    font-weight: 900;
+    direction: ltr;
+}
 
-        .intro p {
-            color: var(--muted);
-            font-size: 14px;
-        }
+.brand-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: #07120c;
+    border-radius: 9px;
+    font-size: 20px;
+    transition: .4s cubic-bezier(.2,1.5,.4,1);
+}
 
-        .topics {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
-        }
+.brand:hover .brand-icon {
+    transform: rotate(-10deg) scale(1.1);
+}
 
-        .topic {
-            color: var(--green);
-            background: #0B151D;
-            border: 1px solid var(--border);
-            padding: 5px 13px;
-            border-radius: 5px;
-            font-size: 13px;
-        }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
 
-        /* Sections */
+.nav-links a {
+    color: var(--text);
+    font-size: 12px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    transition: .25s;
+}
 
-        .section {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            padding: 24px;
-            margin-bottom: 20px;
-        }
+.nav-links a:hover {
+    color: var(--cyan);
+    background: rgba(56,218,250,.08);
+    transform: translateY(-2px);
+}
 
-        .section h2 {
-            color: var(--green);
-            font-size: 21px;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border);
-        }
+.nav-button {
+    background: var(--green);
+    color: #06120b;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s cubic-bezier(.2,1.4,.4,1);
+}
 
-        .section h3 {
-            color: var(--cyan);
-            font-size: 17px;
-            margin: 22px 0 10px;
-        }
+.nav-button:hover {
+    transform: translateY(-3px);
+    background: #68ffac;
+    box-shadow: 0 0 22px rgba(53,245,140,.2);
+}
 
-        p {
-            font-size: 14px;
-            color: var(--text);
-            margin-bottom: 13px;
-        }
+.menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    color: var(--green);
+    background: var(--panel);
+    border-radius: 9px;
+    font-size: 21px;
+    cursor: pointer;
+}
 
-        strong {
-            color: var(--green);
-        }
+/* معرفی */
 
-        /* Images */
+.hero {
+    max-width: 1150px;
+    margin: 30px auto 0;
+    padding: 55px 35px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(53,245,140,.08), transparent 40%),
+        radial-gradient(ellipse at 90% 90%, rgba(56,218,250,.07), transparent 40%),
+        var(--panel);
+}
 
-        .image-box {
-            margin: 20px auto;
-            text-align: center;
-        }
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
 
-        .image-box img {
-            display: block;
-            max-width: 100%;
-            height: auto;
-            margin: auto;
-            border: 1px solid var(--border);
-            border-radius: 5px;
-            background: #0B141D;
-        }
+.hero::before {
+    width: 220px;
+    height: 220px;
+    left: -100px;
+    top: -110px;
+    background: rgba(53,245,140,.07);
+    animation: float 8s ease-in-out infinite;
+}
 
-        .image-box figcaption {
-            color: var(--muted);
-            font-size: 12px;
-            margin-top: 7px;
-        }
+.hero::after {
+    width: 150px;
+    height: 150px;
+    right: 40%;
+    bottom: -110px;
+    background: rgba(56,218,250,.06);
+    animation: float 9s ease-in-out infinite reverse;
+}
 
-        /* Notes */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
 
-        .note {
-            background: #0B1920;
-            border-right: 3px solid var(--cyan);
-            padding: 13px 16px;
-            margin: 18px 0;
-            font-size: 13px;
-            color: var(--text);
-        }
+.hero-brand {
+    color: var(--green);
+    font-size: clamp(36px,6vw,58px);
+    font-weight: 900;
+    line-height: 1.4;
+    direction: ltr;
+    text-align: right;
+}
 
-        .warning {
-            background: #201A12;
-            border-right: 3px solid #FFB347;
-            padding: 14px 16px;
-            margin: 18px 0;
-            font-size: 13px;
-            color: #F5DDBD;
-        }
+.hero-subtitle {
+    color: var(--cyan);
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 7px;
+}
 
-        /* Lists */
+.hero-description {
+    max-width: 700px;
+    color: var(--text);
+    font-size: 13px;
+    margin-top: 19px;
+    line-height: 2.3;
+}
 
-        ul {
-            padding-right: 25px;
-            margin: 10px 0 15px;
-        }
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 23px;
+}
 
-        li {
-            color: var(--text);
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 19px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .35s cubic-bezier(.2,1.4,.4,1);
+}
 
-        /* Keyboard */
+.primary-button {
+    background: var(--green);
+    color: #06120b;
+}
 
-        .key {
-            display: inline-block;
-            direction: ltr;
-            color: var(--green);
-            background: #0B151D;
-            border: 1px solid #28513F;
-            border-radius: 5px;
-            padding: 0 9px;
-            font-weight: 700;
-        }
+.primary-button:hover {
+    background: #70ffaf;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(53,245,140,.17);
+}
 
-        /* Highlight */
+.secondary-button {
+    color: var(--cyan);
+    border: 1px solid var(--border);
+    background: var(--panel-dark);
+}
 
-        .highlight {
-            color: var(--cyan);
-            font-weight: 700;
-        }
+.secondary-button:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+}
 
-        /* Footer */
+/* لینک‌های سریع */
 
-        footer {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            padding: 20px;
-            text-align: center;
-            margin-top: 25px;
-        }
+.quick-links {
+    max-width: 1150px;
+    margin: 17px auto 0;
+    padding: 0 22px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+}
 
-        footer .footer-title {
-            color: var(--green);
-            font-size: 18px;
-            font-weight: 800;
-        }
+.quick-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 12px;
+    transition: .35s cubic-bezier(.2,1.3,.3,1);
+}
 
-        footer p {
-            color: var(--muted);
-            font-size: 12px;
-            margin: 5px 0 0;
-        }
+.quick-link span {
+    color: var(--green);
+    font-weight: 900;
+}
 
-        /* Mobile */
+.quick-link:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+    color: var(--white);
+}
 
-        @media (max-width: 600px) {
-            body {
-                padding: 15px 10px;
-            }
+/* ساختار اصلی */
 
-            .logo {
-                font-size: 32px;
-            }
+.page-layout {
+    max-width: 1150px;
+    margin: 38px auto 75px;
+    padding: 0 22px;
+    display: grid;
+    grid-template-columns: 235px minmax(0,1fr);
+    gap: 23px;
+    align-items: start;
+}
 
-            .section {
-                padding: 17px;
-            }
+.sidebar {
+    position: sticky;
+    top: 90px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 17px 13px;
+}
 
-            .section h2 {
-                font-size: 19px;
-            }
+.sidebar-title {
+    color: var(--white);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 0 9px 13px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 9px;
+}
 
-            .intro {
-                padding: 17px;
-            }
-        }
-    </style>
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px;
+    margin: 3px 0;
+    border-radius: 7px;
+    color: var(--text);
+    font-size: 12px;
+    transition: .25s;
+}
+
+.sidebar a span {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--panel-dark);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(53,245,140,.08);
+    color: var(--green);
+    transform: translateX(-3px);
+}
+
+.sidebar a.active span,
+.sidebar a:hover span {
+    background: var(--green);
+    color: #07120c;
+    border-color: var(--green);
+}
+
+.content {
+    min-width: 0;
+}
+
+/* کارت‌های راهنما */
+
+.guide-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    scroll-margin-top: 100px;
+    transform-origin: center;
+    transition:
+        transform .4s cubic-bezier(.2,1.2,.3,1),
+        border-color .3s,
+        box-shadow .3s;
+}
+
+.guide-card:hover {
+    border-color: #3a5660;
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.section-number {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    color: var(--green);
+    background: rgba(53,245,140,.09);
+    border: 1px solid rgba(53,245,140,.15);
+    font-weight: 900;
+    transition: .4s cubic-bezier(.2,1.5,.4,1);
+}
+
+.guide-card:hover .section-number {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.section-heading h2 {
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.guide-card > p {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 2.5;
+    margin-bottom: 15px;
+}
+
+.guide-card strong {
+    color: var(--white);
+    font-weight: 800;
+}
+
+/* تیتر فرعی */
+
+.subheading {
+    color: var(--cyan);
+    font-size: 15px;
+    font-weight: 800;
+    margin: 28px 0 13px;
+    padding-right: 12px;
+    border-right: 3px solid var(--cyan);
+}
+
+/* تصاویر کوچک‌تر و خواناتر */
+
+.image-frame {
+    width: 100%;
+    max-width: 620px;
+    margin: 22px auto;
+    padding: 10px;
+    background: var(--panel-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .35s cubic-bezier(.2,1.2,.3,1);
+}
+
+.image-frame:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56,218,250,.45);
+    box-shadow: 0 12px 28px rgba(0,0,0,.28);
+}
+
+.image-frame img {
+    display: block;
+    width: 100%;
+    max-height: 390px;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    background: #080d12;
+    border-radius: 6px;
+    cursor: zoom-in;
+    transition: transform .4s;
+}
+
+.image-frame:hover img {
+    transform: scale(1.008);
+}
+
+.image-caption {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 9px 3px 1px;
+    line-height: 1.9;
+}
+
+/* نکته‌ها */
+
+.note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(53,245,140,.055);
+    border: 1px solid rgba(53,245,140,.16);
+    border-right: 3px solid var(--green);
+    border-radius: 8px;
+    margin: 17px 0;
+    color: #b7d8c6;
+    font-size: 12px;
+    line-height: 2.3;
+}
+
+.note-icon {
+    flex-shrink: 0;
+    font-size: 17px;
+}
+
+.warning {
+    background: rgba(255,191,91,.055);
+    border-color: rgba(255,191,91,.2);
+    border-right-color: var(--warning);
+    color: #d7bd91;
+}
+
+.warning strong {
+    color: var(--warning);
+}
+
+/* فهرست */
+
+.step-list {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.step-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(120,137,154,.2);
+    font-size: 13px;
+    color: var(--text);
+}
+
+.step-list li:last-child {
+    border-bottom: 0;
+}
+
+.check-icon {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: rgba(53,245,140,.1);
+    color: var(--green);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    padding: 2px 10px;
+    border: 1px solid var(--border);
+    border-bottom-width: 3px;
+    border-radius: 6px;
+    background: var(--panel-dark);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    direction: ltr;
+    margin: 0 3px;
+}
+
+/* کارت‌های اطلاعاتی */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.info-box {
+    padding: 16px;
+    background: var(--panel-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: .35s cubic-bezier(.2,1.2,.3,1);
+}
+
+.info-box:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56,218,250,.35);
+    background: var(--panel-light);
+}
+
+.info-box h3 {
+    font-size: 13px;
+    color: var(--cyan);
+    margin-bottom: 6px;
+    font-weight: 800;
+}
+
+.info-box p {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 2.1;
+}
+
+/* فوتر */
+
+.footer {
+    background: #0c141d;
+    border-top: 1px solid var(--border);
+    padding: 35px 22px;
+    text-align: center;
+}
+
+.footer-logo {
+    color: var(--green);
+    font-size: 25px;
+    font-weight: 900;
+    direction: ltr;
+}
+
+.footer-subtitle {
+    color: var(--cyan);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.footer p {
+    color: var(--text);
+    font-size: 12px;
+    margin-top: 14px;
+}
+
+.footer small {
+    display: block;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* بازگشت به بالا */
+
+.back-to-top {
+    position: fixed;
+    bottom: 23px;
+    left: 23px;
+    width: 43px;
+    height: 43px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--green);
+    color: #07120c;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: .35s cubic-bezier(.2,1.4,.4,1);
+    z-index: 900;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(53,245,140,.2);
+}
+
+/* بزرگ‌نمایی تصاویر */
+
+.image-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.93);
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+    cursor: zoom-out;
+}
+
+.image-modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.image-modal img {
+    max-width: min(100%,1100px);
+    max-height: 90vh;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transform: scale(.93);
+    transition: transform .4s cubic-bezier(.2,1.3,.3,1);
+}
+
+.image-modal.open img {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    left: 23px;
+    color: var(--green);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* انیمیشن‌ها */
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-17px) rotate(5deg);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px) scale(.99);
+    transition:
+        opacity .7s ease,
+        transform .8s cubic-bezier(.2,1.2,.3,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(20px);
+    transition:
+        opacity .7s ease,
+        transform .8s cubic-bezier(.2,1.2,.3,1);
+}
+
+.reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* موبایل و تبلت */
+
+@media(max-width:900px) {
+    .hero {
+        margin: 20px 15px 0;
+        padding: 42px 25px;
+    }
+
+    .page-layout {
+        grid-template-columns: 1fr;
+        margin-top: 28px;
+    }
+
+    .sidebar {
+        position: relative;
+        top: 0;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        right: 15px;
+        left: 15px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.3);
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .image-frame {
+        max-width: 570px;
+    }
+
+    .image-frame img {
+        max-height: 350px;
+    }
+}
+
+@media(max-width:600px) {
+    .nav {
+        padding: 10px 15px;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .hero {
+        padding: 34px 19px;
+        border-radius: 10px;
+    }
+
+    .hero-brand {
+        font-size: 39px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .quick-links {
+        grid-template-columns: repeat(2,1fr);
+        padding: 0 15px;
+        gap: 8px;
+    }
+
+    .quick-link {
+        padding: 11px 9px;
+        font-size: 11px;
+    }
+
+    .page-layout {
+        padding: 0 13px;
+        gap: 16px;
+    }
+
+    .guide-card {
+        padding: 19px 15px;
+        border-radius: 9px;
+    }
+
+    .section-heading h2 {
+        font-size: 16px;
+    }
+
+    .guide-card > p {
+        font-size: 12px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar nav {
+        grid-template-columns: 1fr;
+    }
+
+    .image-frame {
+        max-width: 100%;
+        padding: 7px;
+        margin: 17px auto;
+    }
+
+    .image-frame img {
+        max-height: 260px;
+    }
+
+    .image-caption {
+        font-size: 10px;
+    }
+
+    .back-to-top {
+        bottom: 15px;
+        left: 15px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal,
+    .reveal-left {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="progress" id="progress"></div>
 
-    <!-- Header -->
+<header class="header" id="header">
+    <nav class="nav">
 
-    <header>
-        <div class="logo">Gad Cps</div>
-        <div class="subtitle">
-            ابزار کلیک خودکار برای بازی
-            <span>|</span>
-            CPS
+        <a href="#" class="brand">
+            <div class="brand-icon">G</div>
+            <span>Gad Cps</span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#intro">معرفی</a>
+            <a href="#execution">نحوه اجرا</a>
+            <a href="#details">جزئیات برنامه</a>
+            <a href="#usage">نحوه استفاده</a>
+            <a href="#warnings">هشدارها</a>
         </div>
-    </header>
 
-    <!-- Introduction -->
+        <a href="#execution" class="nav-button">شروع راهنما</a>
 
-    <div class="intro">
-        <h2>راهنمای استفاده از GAD CPS</h2>
+        <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
 
-        <p>
+    </nav>
+</header>
+
+<!-- معرفی اصلی -->
+
+<section class="hero" id="intro">
+    <div class="hero-content">
+
+        <h1 class="hero-brand">Gad Cps</h1>
+
+        <div class="hero-subtitle">
+            ابزار کلیک خودکار برای بازی | CPS
+        </div>
+
+        <p class="hero-description">
             شما در این راهنما یاد می‌گیرید که چطور از برنامه استفاده کنید
-            و چطور آن را فعال یا غیرفعال کنید.
-            ابتدا به جزئیات زیر می‌پردازیم:
+            و چطور آن را فعال یا غیرفعال کنید. ابتدا به جزئیات زیر می‌پردازیم:
         </p>
 
-        <div class="topics">
-            <span class="topic">نحوه اجرای برنامه</span>
-            <span class="topic">جزئیات برنامه</span>
-            <span class="topic">استفاده از برنامه</span>
-            <span class="topic">هشدارهای برنامه</span>
+        <div class="hero-actions">
+            <a href="#execution" class="primary-button">مشاهده راهنما ←</a>
+            <a href="#details" class="secondary-button">جزئیات برنامه</a>
         </div>
+
     </div>
+</section>
 
-    <!-- Section 1 -->
+<!-- لینک‌های سریع -->
 
-    <section class="section">
+<div class="quick-links">
 
-        <h2>1. نحوه اجرای برنامه و مشکلات اجرا</h2>
+    <a href="#execution" class="quick-link">
+        <span>۰۱</span>
+        نحوه اجرای برنامه
+    </a>
 
-        <p>
-            اول از همه باید بگویم که ممکن است بعد از کلیک روی برنامه و اجرای آن،
-            با یک ارور روبه‌رو شوید؛ البته ممکن است این ارور برای شما نمایش داده نشود.
-        </p>
+    <a href="#details" class="quick-link">
+        <span>۰۲</span>
+        جزئیات برنامه
+    </a>
 
-        <p>
-            اما اگر با ارور روبه‌رو شدید، جای نگرانی نیست.
-            در اینجا راهکارهایی داریم که می‌توانند به شما در رفع این مشکل کمک کنند.
-        </p>
+    <a href="#usage" class="quick-link">
+        <span>۰۳</span>
+        استفاده از برنامه
+    </a>
 
-        <p>
-            اگر ویندوز شما 10 باشد، ممکن است با چنین اروری روبه‌رو شوید:
-        </p>
-
-        <figure class="image-box">
-            <img src="imges/i1.png" alt="خطای احتمالی هنگام اجرای برنامه">
-            <figcaption>تصویر 1 - خطای احتمالی هنگام اجرای برنامه</figcaption>
-        </figure>
-
-        <p>
-            دلیل نمایش این ارور می‌تواند این باشد که آنتی‌ویروس،
-            برنامه را به‌عنوان یک برنامه ناشناس یا مشکوک شناسایی کرده است.
-            یکی از دلایل احتمالی این موضوع، نداشتن امضای دیجیتال برنامه است.
-        </p>
-
-        <p>
-            این هشدار به‌تنهایی به معنی ویروسی بودن برنامه نیست؛
-            اما برای اطمینان از امنیت فایل، همیشه آن را فقط از منبع معتبر دریافت کنید.
-        </p>
-
-        <p>
-            برای ادامه اجرای برنامه، در صورتی که از منبع فایل اطمینان دارید،
-            می‌توانید مراحل زیر را دنبال کنید.
-            ابتدا روی گزینه‌ای که در تصویر مشخص شده است کلیک کنید:
-        </p>
-
-        <figure class="image-box">
-            <img src="imges/i2.png" alt="مرحله اول رفع هشدار ویندوز">
-            <figcaption>تصویر 2 - مرحله اول</figcaption>
-        </figure>
-
-        <p>
-            وقتی روی این گزینه کلیک کنید، یک دکمه برای شما ظاهر می‌شود.
-            باید روی آن کلیک کنید؛ مانند تصویر زیر:
-        </p>
-
-        <figure class="image-box">
-            <img src="imges/i3.png" alt="مرحله دوم رفع هشدار ویندوز">
-            <figcaption>تصویر 3 - مرحله دوم</figcaption>
-        </figure>
-
-        <p>
-            با انتخاب گزینه مشخص‌شده، در صورت تأیید ویندوز،
-            برنامه اجرا می‌شود و می‌توانید از امکانات آن استفاده کنید.
-            تصویر محیط برنامه نیز به شکل زیر است:
-        </p>
-
-        <figure class="image-box">
-            <img src="imges/i4.png" alt="محیط اصلی برنامه GAD CPS">
-            <figcaption>تصویر 4 - محیط اصلی برنامه</figcaption>
-        </figure>
-
-    </section>
-
-    <!-- Section 2 -->
-
-    <section class="section">
-
-        <h2>2. آشنایی با جزئیات برنامه</h2>
-
-        <p>
-            اکنون شما در صفحه اصلی برنامه هستید و می‌توانید از امکانات آن استفاده کنید.
-        </p>
-
-        <figure class="image-box">
-            <img src="imges/i4.png" alt="صفحه اصلی برنامه">
-            <figcaption>تصویر 5 - صفحه اصلی برنامه</figcaption>
-        </figure>
-
-        <p>
-            بیایید به یکی از مهم‌ترین نکات برنامه بپردازیم:
-            شما می‌توانید مقدار <strong>CPS</strong> دلخواه خود را
-            به‌صورت مستقیم از <strong>1 تا 1000</strong> تنظیم کنید.
-        </p>
-
-        <p>
-            در این قسمت می‌توانید مقدار سی‌پی‌اس دلخواه خود را وارد کنید:
-        </p>
-
-        <figure class="image-box">
-            <img src="imges/t1.png" alt="بخش تنظیم CPS">
-            <figcaption>تصویر 6 - تنظیم مقدار CPS</figcaption>
-        </figure>
-
-        <p>
-            دو گزینه دیگر با نام‌های <span class="highlight">راست کلیک</span>
-            و <span class="highlight">چپ کلیک</span> نیز وجود دارند.
-            این گزینه‌ها صرفاً برای زیبایی برنامه طراحی شده‌اند
-            و کارایی مستقلی ندارند.
-        </p>
-
-        <p>
-            شما می‌توانید برنامه را با کلید <span class="key">F1</span>
-            فعال کنید و برای غیرفعال کردن آن نیز دوباره همین کلید را فشار دهید.
-        </p>
-
-        <p>
-            همچنین اگر می‌خواهید برنامه را به‌صورت دستی روشن یا خاموش کنید،
-            می‌توانید روی دکمه زیر در محیط برنامه کلیک کنید:
-        </p>
-
-        <figure class="image-box">
-            <img src="imges/t2.png" alt="دکمه فعال و غیرفعال کردن اتو کلیکر">
-            <figcaption>تصویر 7 - دکمه فعال و غیرفعال کردن برنامه</figcaption>
-        </figure>
-
-        <p>
-            در آخر، شما می‌توانید ما را در شبکه‌های اجتماعی دنبال کنید
-            تا از اخبار و به‌روزرسانی‌های برنامه باخبر باشید:
-        </p>
-
-        <figure class="image-box">
-            <img src="imges/t3.png" alt="شبکه‌های اجتماعی برنامه">
-            <figcaption>تصویر 8 - شبکه‌های اجتماعی</figcaption>
-        </figure>
-
-    </section>
-
-    <!-- Section 3 -->
-
-    <section class="section">
-
-        <h2>3. نحوه استفاده از برنامه</h2>
-
-        <p>
-            شما می‌توانید از این برنامه در بازی Minecraft استفاده کنید.
-            نحوه استفاده از آن به این صورت است:
-        </p>
-
-        <p>
-            وقتی وارد بازی شدید، می‌توانید با زدن دکمه
-            <span class="key">F1</span>
-            اتو کلیکر را فعال کنید و با زدن مجدد همین دکمه،
-            آن را غیرفعال کنید.
-        </p>
-
-        <p>
-            همچنین جالب است بدانید که در بازی، با استفاده از کلیک چپ یا راست
-            می‌توانید از قابلیت کلیک خودکار مربوط به آن استفاده کنید.
-        </p>
-
-        <ul>
-            <li>
-                با استفاده از کلیک راست می‌توانید کارهایی مانند خوردن غذا را انجام دهید.
-            </li>
-
-            <li>
-                با نگه داشتن کلیک راست، کلیک خودکار راست فعال می‌ماند.
-            </li>
-
-            <li>
-                با نگه داشتن کلیک چپ می‌توانید کارهایی مانند کندن بلاک‌ها را انجام دهید.
-            </li>
-        </ul>
-
-        <h3>ویژگی‌های خاص اتو کلیکر</h3>
-
-        <p>
-            یکی از خاص‌ترین ویژگی‌هایی که این اتو کلیکر را متمایز می‌کند،
-            هوشمند بودن آن است.
-        </p>
-
-        <p>
-            برای مثال، اگر در Minecraft وارد بخش Inventory شوید،
-            اتو کلیکر به‌صورت خودکار غیرفعال می‌شود و وقتی از آن خارج شوید،
-            دوباره فعال خواهد شد.
-        </p>
-
-        <p>
-            اگر وارد منوی تنظیمات بازی نیز شوید، اتو کلیکر غیرفعال می‌شود.
-            با خارج شدن از این بخش و ادامه بازی، دوباره فعال خواهد شد.
-        </p>
-
-        <div class="note">
-            این ویژگی‌ها برای راحت‌تر شدن کار شما و جلوگیری از کلیک‌های
-            ناخواسته هنگام استفاده از منوهای بازی طراحی شده‌اند.
-        </div>
-
-    </section>
-
-    <!-- Section 4 -->
-
-    <section class="section">
-
-        <h2>4. هشدارها و تضمین برنامه</h2>
-
-        <p>
-            در این قسمت باید هشدارهایی را بیان کنیم که ممکن است هنگام استفاده
-            از اتو کلیکر در بازی برای شما مشکل ایجاد کنند.
-        </p>
-
-        <p>
-            ما هیچ تضمینی نمی‌کنیم که با فعال کردن اتو کلیکر در سرورها بن شوید یا خیر.
-            قوانین هر سرور ممکن است متفاوت باشد و استفاده از اتو کلیکر
-            می‌تواند در بعضی سرورها خلاف قوانین باشد.
-        </p>
-
-        <div class="warning">
-            توجه داشته باشید که هیچ مقدار CPS مشخصی، حتی مقدار 15،
-            تضمین نمی‌کند که در سرورها بن نشوید.
-            قبل از استفاده، قوانین سرور موردنظر خود را بررسی کنید.
-        </div>
-
-        <p>
-            همچنین تضمینی وجود ندارد که هنگام استفاده از برنامه،
-            هیچ مشکلی برای سیستم یا بازی شما پیش نیاید.
-        </p>
-
-        <p>
-            برای مثال، ممکن است با مشکلاتی مانند موارد زیر روبه‌رو شوید:
-        </p>
-
-        <ul>
-            <li>افزایش پینگ در بازی</li>
-            <li>افزایش میزان استفاده از CPU</li>
-            <li>افزایش میزان استفاده از کارت گرافیک</li>
-            <li>مصرف بیشتر منابع سیستم به دلیل تعداد زیاد کلیک‌ها</li>
-        </ul>
-
-        <p>
-            بنابراین هنگام استفاده از برنامه، مقدار CPS را با توجه به نیاز
-            خود و توانایی سیستم تنظیم کنید.
-        </p>
-
-    </section>
-
-    <!-- Footer -->
-
-    <footer>
-        <div class="footer-title">GAD CPS</div>
-        <p>ممنون از اینکه از برنامه ما استفاده می‌کنید.</p>
-        <p>راهنمای استفاده از برنامه GAD CPS</p>
-    </footer>
+    <a href="#warnings" class="quick-link">
+        <span>۰۴</span>
+        هشدارهای برنامه
+    </a>
 
 </div>
+
+<main class="page-layout">
+
+    <!-- فهرست کناری -->
+
+    <aside class="sidebar reveal-left">
+
+        <div class="sidebar-title">فهرست راهنما</div>
+
+        <nav>
+            <a href="#execution" class="active">
+                <span>۱</span>
+                نحوه اجرای برنامه
+            </a>
+
+            <a href="#details">
+                <span>۲</span>
+                آشنایی با جزئیات
+            </a>
+
+            <a href="#usage">
+                <span>۳</span>
+                نحوه استفاده
+            </a>
+
+            <a href="#special">
+                <span>۴</span>
+                ویژگی‌های خاص
+            </a>
+
+            <a href="#warnings">
+                <span>۵</span>
+                هشدارها و تضمین
+            </a>
+        </nav>
+
+    </aside>
+
+    <div class="content">
+
+        <!-- بخش اول -->
+
+        <section class="guide-card reveal" id="execution">
+
+            <div class="section-heading">
+                <div class="section-number">۰۱</div>
+                <div>
+                    <h2>1. نحوه اجرای برنامه و مشکلات اجرا</h2>
+                    <p>اجرای اولیه و رفع هشدارهای احتمالی ویندوز</p>
+                </div>
+            </div>
+
+            <p>
+                اول از همه باید بگویم که ممکن است بعد از کلیک روی برنامه و اجرای آن،
+                با یک ارور روبه‌رو شوید؛ البته ممکن است این ارور برای شما نمایش داده نشود.
+            </p>
+
+            <p>
+                اما اگر با ارور روبه‌رو شدید، جای نگرانی نیست.
+                در اینجا راهکارهایی داریم که می‌توانند به شما در رفع این مشکل کمک کنند.
+            </p>
+
+            <p>
+                اگر ویندوز شما 10 باشد، ممکن است با چنین اروری روبه‌رو شوید:
+            </p>
+
+            <div class="image-frame">
+                <img src="imges/i1.png" alt="خطای احتمالی هنگام اجرای برنامه" loading="lazy">
+                <div class="image-caption">تصویر 1 - خطای احتمالی هنگام اجرای برنامه</div>
+            </div>
+
+            <p>
+                دلیل نمایش این ارور می‌تواند این باشد که آنتی‌ویروس،
+                برنامه را به‌عنوان یک برنامه ناشناس یا مشکوک شناسایی کرده است.
+                یکی از دلایل احتمالی این موضوع، نداشتن امضای دیجیتال برنامه است.
+            </p>
+
+            <p>
+                این هشدار به‌تنهایی به معنی ویروسی بودن برنامه نیست؛
+                اما برای اطمینان از امنیت فایل، همیشه آن را فقط از منبع معتبر دریافت کنید.
+            </p>
+
+            <p>
+                برای ادامه اجرای برنامه، در صورتی که از منبع فایل اطمینان دارید،
+                می‌توانید مراحل زیر را دنبال کنید. ابتدا روی گزینه‌ای که در تصویر مشخص شده است کلیک کنید:
+            </p>
+
+            <div class="image-frame">
+                <img src="imges/i2.png" alt="مرحله اول رفع هشدار ویندوز" loading="lazy">
+                <div class="image-caption">تصویر 2 - مرحله اول</div>
+            </div>
+
+            <p>
+                وقتی روی این گزینه کلیک کنید، یک دکمه برای شما ظاهر می‌شود.
+                باید روی آن کلیک کنید؛ مانند تصویر زیر:
+            </p>
+
+            <div class="image-frame">
+                <img src="imges/i3.png" alt="مرحله دوم رفع هشدار ویندوز" loading="lazy">
+                <div class="image-caption">تصویر 3 - مرحله دوم</div>
+            </div>
+
+            <p>
+                با انتخاب گزینه مشخص‌شده، در صورت تأیید ویندوز،
+                برنامه اجرا می‌شود و می‌توانید از امکانات آن استفاده کنید.
+                تصویر محیط برنامه نیز به شکل زیر است:
+            </p>
+
+            <div class="image-frame">
+                <img src="imges/i4.png" alt="محیط اصلی برنامه GAD CPS" loading="lazy">
+                <div class="image-caption">تصویر 4 - محیط اصلی برنامه</div>
+            </div>
+
+        </section>
+
+        <!-- بخش دوم -->
+
+        <section class="guide-card reveal" id="details">
+
+            <div class="section-heading">
+                <div class="section-number">۰۲</div>
+                <div>
+                    <h2>2. آشنایی با جزئیات برنامه</h2>
+                    <p>معرفی تنظیمات و امکانات اصلی</p>
+                </div>
+            </div>
+
+            <p>
+                اکنون شما در صفحه اصلی برنامه هستید و می‌توانید از امکانات آن استفاده کنید.
+            </p>
+
+            <div class="image-frame">
+                <img src="imges/i4.png" alt="صفحه اصلی برنامه" loading="lazy">
+                <div class="image-caption">تصویر 5 - صفحه اصلی برنامه</div>
+            </div>
+
+            <p>
+                بیایید به یکی از مهم‌ترین نکات برنامه بپردازیم:
+                شما می‌توانید مقدار <strong>CPS</strong> دلخواه خود را
+                به‌صورت مستقیم از <strong>1 تا 1000</strong> تنظیم کنید.
+            </p>
+
+            <p>
+                در این قسمت می‌توانید مقدار سی‌پی‌اس دلخواه خود را وارد کنید:
+            </p>
+
+            <div class="image-frame">
+                <img src="imges/t1.png" alt="بخش تنظیم CPS" loading="lazy">
+                <div class="image-caption">تصویر 6 - تنظیم مقدار CPS</div>
+            </div>
+
+            <p>
+                دو گزینه دیگر با نام‌های <strong>راست کلیک</strong>
+                و <strong>چپ کلیک</strong> نیز وجود دارند.
+                این گزینه‌ها صرفاً برای زیبایی برنامه طراحی شده‌اند و کارایی مستقلی ندارند.
+            </p>
+
+            <div class="note">
+                <span class="note-icon">ℹ️</span>
+                <div>
+                    گزینه‌های راست کلیک و چپ کلیک در ظاهر برنامه قرار دارند
+                    و عملکرد مستقلی ندارند.
+                </div>
+            </div>
+
+            <p>
+                شما می‌توانید برنامه را با کلید <strong>F1</strong> فعال کنید
+                و برای غیرفعال کردن آن نیز دوباره همین کلید را فشار دهید.
+            </p>
+
+            <p>
+                همچنین اگر می‌خواهید برنامه را به‌صورت دستی روشن یا خاموش کنید،
+                می‌توانید روی دکمه زیر در محیط برنامه کلیک کنید:
+            </p>
+
+            <div class="image-frame">
+                <img src="imges/t2.png" alt="دکمه فعال و غیرفعال کردن اتو کلیکر" loading="lazy">
+                <div class="image-caption">تصویر 7 - دکمه فعال و غیرفعال کردن برنامه</div>
+            </div>
+
+            <div class="note">
+                <span class="note-icon">⌨️</span>
+                <div>
+                    کلید فعال و غیرفعال کردن برنامه:
+                    <span class="key">F1</span>
+                </div>
+            </div>
+
+            <p>
+                در آخر، شما می‌توانید ما را در شبکه‌های اجتماعی دنبال کنید
+                تا از اخبار و به‌روزرسانی‌های برنامه باخبر باشید:
+            </p>
+
+            <div class="image-frame">
+                <img src="imges/t3.png" alt="شبکه‌های اجتماعی برنامه" loading="lazy">
+                <div class="image-caption">تصویر 8 - شبکه‌های اجتماعی</div>
+            </div>
+
+        </section>
+
+        <!-- بخش سوم -->
+
+        <section class="guide-card reveal" id="usage">
+
+            <div class="section-heading">
+                <div class="section-number">۰۳</div>
+                <div>
+                    <h2>3. نحوه استفاده از برنامه</h2>
+                    <p>استفاده از GAD CPS در بازی Minecraft</p>
+                </div>
+            </div>
+
+            <p>
+                شما می‌توانید از این برنامه در بازی Minecraft استفاده کنید.
+                نحوه استفاده از آن به این صورت است:
+            </p>
+
+            <p>
+                وقتی وارد بازی شدید، می‌توانید با زدن دکمه
+                <strong>F1</strong> اتو کلیکر را فعال کنید و با زدن مجدد
+                همین دکمه، آن را غیرفعال کنید.
+            </p>
+
+            <p>
+                همچنین جالب است بدانید که در بازی، با استفاده از کلیک چپ
+                یا راست می‌توانید از قابلیت کلیک خودکار مربوط به آن استفاده کنید.
+            </p>
+
+            <ul class="step-list">
+                <li>
+                    <span class="check-icon">✓</span>
+                    <div>با استفاده از کلیک راست می‌توانید کارهایی مانند خوردن غذا را انجام دهید.</div>
+                </li>
+
+                <li>
+                    <span class="check-icon">✓</span>
+                    <div>با نگه داشتن کلیک راست، کلیک خودکار راست فعال می‌ماند.</div>
+                </li>
+
+                <li>
+                    <span class="check-icon">✓</span>
+                    <div>با نگه داشتن کلیک چپ می‌توانید کارهایی مانند کندن بلاک‌ها را انجام دهید.</div>
+                </li>
+            </ul>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h3>🖱️ کلیک راست</h3>
+                    <p>
+                        برای کارهایی مانند خوردن غذا و انجام عملکردهای مربوط به کلیک راست در بازی.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <h3>🖱️ کلیک چپ</h3>
+                    <p>
+                        برای انجام عملکردهایی مانند کندن بلاک‌ها با نگه داشتن کلیک چپ.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="note">
+                <span class="note-icon">🎮</span>
+                <div>
+                    برای فعال یا غیرفعال کردن اتو کلیکر در بازی،
+                    از کلید <span class="key">F1</span> استفاده کنید.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ویژگی‌های خاص -->
+
+        <section class="guide-card reveal" id="special">
+
+            <div class="section-heading">
+                <div class="section-number">۰۴</div>
+                <div>
+                    <h2>ویژگی‌های خاص اتو کلیکر</h2>
+                    <p>قابلیت هوشمند برنامه</p>
+                </div>
+            </div>
+
+            <p>
+                یکی از خاص‌ترین ویژگی‌هایی که این اتو کلیکر را متمایز می‌کند،
+                هوشمند بودن آن است.
+            </p>
+
+            <p>
+                برای مثال، اگر در Minecraft وارد بخش Inventory شوید،
+                اتو کلیکر به‌صورت خودکار غیرفعال می‌شود و وقتی از آن خارج شوید،
+                دوباره فعال خواهد شد.
+            </p>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h3>⏸️ بخش Inventory</h3>
+                    <p>
+                        با ورود به بخش Inventory، اتو کلیکر به‌صورت خودکار غیرفعال می‌شود.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <h3>⏸️ منوی Settings</h3>
+                    <p>
+                        با ورود به منوی تنظیمات بازی نیز اتو کلیکر به‌صورت خودکار غیرفعال می‌شود.
+                    </p>
+                </div>
+
+            </div>
+
+            <p>
+                اگر وارد منوی تنظیمات بازی نیز شوید، اتو کلیکر غیرفعال می‌شود.
+                با خارج شدن از این بخش و ادامه بازی، دوباره فعال خواهد شد.
+            </p>
+
+            <p>
+                این ویژگی‌ها برای راحت‌تر شدن کار شما و جلوگیری از
+                کلیک‌های ناخواسته هنگام استفاده از منوهای بازی طراحی شده‌اند.
+            </p>
+
+            <div class="note">
+                <span class="note-icon">🤖</span>
+                <div>
+                    با استفاده از این قابلیت، هنگام ورود به Inventory
+                    یا Settings کلیک خودکار متوقف می‌شود و پس از خروج
+                    از این بخش‌ها دوباره فعال خواهد شد.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- بخش چهارم -->
+
+        <section class="guide-card reveal" id="warnings">
+
+            <div class="section-heading">
+                <div class="section-number">۰۵</div>
+                <div>
+                    <h2>4. هشدارها و تضمین برنامه</h2>
+                    <p>نکات مهم پیش از استفاده از اتو کلیکر</p>
+                </div>
+            </div>
+
+            <p>
+                در این قسمت باید هشدارهایی را بیان کنیم که ممکن است
+                هنگام استفاده از اتو کلیکر در بازی برای شما مشکل ایجاد کنند.
+            </p>
+
+            <div class="note warning">
+                <span class="note-icon">⚠️</span>
+                <div>
+                    <strong>هشدار درباره بن شدن در سرورها</strong>
+                    <br>
+                    ما هیچ تضمینی نمی‌کنیم که با فعال کردن اتو کلیکر
+                    در سرورها بن شوید یا خیر. قوانین هر سرور ممکن است
+                    متفاوت باشد و استفاده از اتو کلیکر می‌تواند در بعضی سرورها خلاف قوانین باشد.
+                </div>
+            </div>
+
+            <p>
+                توجه داشته باشید که هیچ مقدار CPS مشخصی، حتی مقدار 15،
+                تضمین نمی‌کند که در سرورها بن نشوید.
+                قبل از استفاده، قوانین سرور موردنظر خود را بررسی کنید.
+            </p>
+
+            <p>
+                همچنین تضمینی وجود ندارد که هنگام استفاده از برنامه،
+                هیچ مشکلی برای سیستم یا بازی شما پیش نیاید.
+            </p>
+
+            <p>
+                برای مثال، ممکن است با مشکلاتی مانند موارد زیر روبه‌رو شوید:
+            </p>
+
+            <ul class="step-list">
+
+                <li>
+                    <span class="check-icon">!</span>
+                    <div>افزایش پینگ در بازی</div>
+                </li>
+
+                <li>
+                    <span class="check-icon">!</span>
+                    <div>افزایش میزان استفاده از CPU</div>
+                </li>
+
+                <li>
+                    <span class="check-icon">!</span>
+                    <div>افزایش میزان استفاده از کارت گرافیک</div>
+                </li>
+
+                <li>
+                    <span class="check-icon">!</span>
+                    <div>مصرف بیشتر منابع سیستم به دلیل تعداد زیاد کلیک‌ها</div>
+                </li>
+
+            </ul>
+
+            <div class="note warning">
+                <span class="note-icon">💻</span>
+                <div>
+                    <strong>توجه به منابع سیستم</strong>
+                    <br>
+                    استفاده از مقادیر بالای CPS ممکن است باعث افزایش
+                    مصرف منابع سیستم شود. مقدار CPS را متناسب با
+                    نیاز خود و توانایی سیستم تنظیم کنید.
+                </div>
+            </div>
+
+            <p>
+                بنابراین هنگام استفاده از برنامه، مقدار CPS را با توجه
+                به نیاز خود و توانایی سیستم تنظیم کنید.
+            </p>
+
+        </section>
+
+    </div>
+</main>
+
+<!-- فوتر -->
+
+<footer class="footer">
+
+    <div class="footer-logo">GAD CPS</div>
+
+    <div class="footer-subtitle">
+        ابزار کلیک خودکار برای بازی | CPS
+    </div>
+
+    <p>
+        ممنون از اینکه از برنامه ما استفاده می‌کنید.
+    </p>
+
+    <small>
+        راهنمای استفاده از برنامه GAD CPS
+    </small>
+
+</footer>
+
+<!-- بازگشت به بالا -->
+
+<button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    ↑
+</button>
+
+<!-- بزرگ‌نمایی تصاویر -->
+
+<div class="image-modal" id="imageModal">
+    <button class="modal-close" id="modalClose" aria-label="بستن">×</button>
+    <img src="" alt="نمایش بزرگ تصویر" id="modalImage">
+</div>
+
+<script>
+
+/* عناصر اصلی */
+
+const header = document.getElementById("header");
+const progress = document.getElementById("progress");
+const backToTop = document.getElementById("backToTop");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+/* نوار پیشرفت اسکرول */
+
+function handleScroll() {
+
+    const scrollTop = window.scrollY;
+
+    const scrollHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const percentage = scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    progress.style.width = percentage + "%";
+
+    header.classList.toggle("scrolled", scrollTop > 30);
+
+    backToTop.classList.toggle("show", scrollTop > 450);
+}
+
+window.addEventListener("scroll", handleScroll, {
+    passive: true
+});
+
+/* بازگشت به بالای صفحه */
+
+backToTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+/* منوی موبایل */
+
+menuToggle.addEventListener("click", () => {
+
+    navLinks.classList.toggle("open");
+
+    menuToggle.textContent =
+        navLinks.classList.contains("open") ? "×" : "☰";
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.textContent = "☰";
+
+    });
+
+});
+
+/* نمایش عناصر هنگام اسکرول */
+
+const revealElements = document.querySelectorAll(
+    ".reveal, .reveal-left"
+);
+
+const revealObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            revealObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -35px 0px"
+});
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+
+/* تشخیص بخش فعال در فهرست */
+
+const sections = document.querySelectorAll(
+    ".guide-card[id]"
+);
+
+const sidebarLinks = document.querySelectorAll(
+    ".sidebar a"
+);
+
+const sectionObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            sidebarLinks.forEach(link => {
+
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + entry.target.id
+                );
+
+            });
+
+        }
+
+    });
+
+}, {
+    threshold: 0.2,
+    rootMargin: "-100px 0px -40% 0px"
+});
+
+sections.forEach(section => {
+    sectionObserver.observe(section);
+});
+
+/* بزرگ‌نمایی تصاویر */
+
+const imageModal = document.getElementById("imageModal");
+const modalImage = document.getElementById("modalImage");
+const modalClose = document.getElementById("modalClose");
+
+document.querySelectorAll(".image-frame img").forEach(img => {
+
+    img.addEventListener("click", () => {
+
+        modalImage.src = img.src;
+        modalImage.alt = img.alt;
+
+        imageModal.classList.add("open");
+
+        document.body.style.overflow = "hidden";
+
+    });
+
+});
+
+function closeModal() {
+
+    imageModal.classList.remove("open");
+
+    document.body.style.overflow = "";
+
+}
+
+modalClose.addEventListener("click", closeModal);
+
+imageModal.addEventListener("click", event => {
+
+    if (event.target === imageModal) {
+        closeModal();
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeModal();
+    }
+
+});
+
+/* افکت فیزیکی ظریف کارت‌ها */
+
+const cards = document.querySelectorAll(".guide-card");
+
+cards.forEach(card => {
+
+    card.addEventListener("mousemove", event => {
+
+        if (window.innerWidth < 900) return;
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const rotateY =
+            ((x - rect.width / 2) / (rect.width / 2)) * .35;
+
+        const rotateX =
+            ((rect.height / 2 - y) / (rect.height / 2)) * .25;
+
+        card.style.transform =
+            `perspective(1000px) translateY(-2px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform = "";
+
+    });
+
+});
+
+/* اجرای اولیه */
+
+handleScroll();
+
+</script>
 
 </body>
 </html>
