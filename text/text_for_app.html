@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Effect</title>
+
+    <style>
+        body {
+            background: #000;
+            color: white;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Tahoma, sans-serif;
+        }
+
+        h1 {
+            font-size: 30px;
+            direction: rtl;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 32px;
+            background: white;
+            margin-right: 5px;
+            vertical-align: middle;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>
+        <span id="text"></span><span class="cursor"></span>
+    </h1>
+
+    <script>
+        const message = "تا 1 ساعت دیگر این صفحه آماده میشود";
+
+        const textElement = document.getElementById("text");
+
+        let index = 0;
+
+        function typing() {
+            if (index < message.length) {
+                textElement.textContent += message[index];
+                index++;
+
+                setTimeout(typing, 150);
+            }
+        }
+
+        typing();
+    </script>
+
+</body>
+</html>

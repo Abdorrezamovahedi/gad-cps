@@ -1,0 +1,8 @@
+نام خروجی: Gad Cps.exe
+روش ساخت: PyInstaller --onefile --windowed
+آیکن ورودی: iconapp/gadcpsicon.png
+آیکن ویندوز: iconapp/gadcpsicon.ico (به‌صورت خودکار ساخته می‌شود)
+سازنده: Build_EXE.bat (بدون BOM و بدون نیاز به venv)
+بسته‌های موردنیاز سازنده: PyInstaller, Pillow, arabic-reshaper, python-bidi
+رایانه مقصد: ویندوز؛ بدون نیاز به نصب Python یا فایل‌های پروژه در کنار EXE
+اصلاح مسیر منبع آیکن: مسیر مطلق برای --icon و --add-data استفاده می‌شود تا خطای build\iconapp رخ ندهد.
