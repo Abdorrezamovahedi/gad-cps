@@ -1,512 +1,556 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080D13">
-<title>راهنمای استفاده از GAD CPS</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهنمای استفاده از GAD CPS</title>
 
-<style>
-:root {
-    --bg: #080D13;
-    --panel: #121E2A;
-    --soft: #0E1822;
-    --border: #263746;
-    --green: #31F58A;
-    --cyan: #35D9F5;
-    --text: #E7EEF5;
-    --muted: #A7B4C2;
-}
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
-* {
-    box-sizing: border-box;
-}
+        :root {
+            --background: #080D13;
+            --panel: #121E2A;
+            --panel-light: #192A38;
+            --green: #31F58A;
+            --cyan: #35D9F5;
+            --text: #E5EDF3;
+            --muted: #9BAAB8;
+            --border: #263746;
+        }
 
-html {
-    scroll-behavior: smooth;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    margin: 0;
-    padding: 28px 16px 48px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Tahoma, Arial, sans-serif;
-    font-size: 15px;
-    line-height: 2;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-.page {
-    width: min(900px, 100%);
-    margin: auto;
-}
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 2;
+            padding: 25px 15px;
+        }
 
-header {
-    text-align: center;
-    margin-bottom: 26px;
-}
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: auto;
+        }
 
-.brand {
-    margin: 0;
-    color: var(--green);
-    font-size: clamp(30px, 6vw, 43px);
-    font-weight: 800;
-}
+        /* Header */
 
-.subtitle {
-    color: var(--cyan);
-    font-size: 14px;
-    font-weight: bold;
-}
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px 10px 25px;
+        }
 
-.intro, .panel, .toc, .social {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-}
+        .logo {
+            color: var(--green);
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.5;
+            text-shadow: 0 0 18px rgba(49, 245, 138, 0.18);
+        }
 
-.intro {
-    padding: 20px 22px;
-}
+        .subtitle {
+            color: var(--cyan);
+            font-size: 15px;
+            font-weight: 700;
+        }
 
-.intro h2, .social h2 {
-    color: var(--cyan);
-}
+        .subtitle span {
+            color: var(--green);
+            margin: 0 7px;
+        }
 
-p {
-    margin: 10px 0;
-}
+        /* Introduction */
 
-.muted {
-    color: var(--muted);
-}
+        .intro {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 22px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
 
-.toc {
-    padding: 17px 22px;
-    margin: 18px 0 26px;
-}
+        .intro h2 {
+            color: var(--cyan);
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
 
-.toc h2 {
-    color: var(--green);
-}
+        .intro p {
+            color: var(--muted);
+            font-size: 14px;
+        }
 
-.toc ol {
-    padding-right: 22px;
-}
+        .topics {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
 
-a {
-    color: var(--cyan);
-    text-decoration: none;
-}
+        .topic {
+            color: var(--green);
+            background: #0B151D;
+            border: 1px solid var(--border);
+            padding: 5px 13px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
 
-a:hover {
-    color: var(--green);
-}
+        /* Sections */
 
-.section {
-    margin: 26px 0;
-    scroll-margin-top: 18px;
-}
+        .section {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
 
-.section-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-    color: var(--green);
-    font-size: 22px;
-}
+        .section h2 {
+            color: var(--green);
+            font-size: 21px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
 
-.num {
-    display: inline-grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border: 1px solid var(--green);
-    color: var(--green);
-}
+        .section h3 {
+            color: var(--cyan);
+            font-size: 17px;
+            margin: 22px 0 10px;
+        }
 
-.panel {
-    padding: 18px 20px;
-    margin: 14px 0;
-}
+        p {
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 13px;
+        }
 
-.panel h3 {
-    color: var(--cyan);
-}
+        strong {
+            color: var(--green);
+        }
 
-.note, .warning {
-    margin: 16px 0;
-    padding: 13px 16px;
-    border-right: 3px solid var(--cyan);
-    background: var(--soft);
-    color: var(--muted);
-}
+        /* Images */
 
-.warning {
-    border: 1px solid #8A6A2A;
-    border-right: 3px solid #E8B84D;
-    background: #241F14;
-    color: #E9DDBF;
-}
+        .image-box {
+            margin: 20px auto;
+            text-align: center;
+        }
 
-.media {
-    margin: 18px auto;
-    padding: 10px;
-    max-width: 720px;
-    text-align: center;
-    background: var(--soft);
-    border: 1px solid var(--border);
-}
+        .image-box img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: auto;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: #0B141D;
+        }
 
-.media img {
-    display: block;
-    max-width: 100%;
-    max-height: 560px;
-    height: auto;
-    margin: auto;
-}
+        .image-box figcaption {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
 
-.media figcaption {
-    margin-top: 7px;
-    color: var(--muted);
-    font-size: 12px;
-}
+        /* Notes */
 
-.steps {
-    padding-right: 22px;
-}
+        .note {
+            background: #0B1920;
+            border-right: 3px solid var(--cyan);
+            padding: 13px 16px;
+            margin: 18px 0;
+            font-size: 13px;
+            color: var(--text);
+        }
 
-.steps li {
-    margin: 7px 0;
-}
+        .warning {
+            background: #201A12;
+            border-right: 3px solid #FFB347;
+            padding: 14px 16px;
+            margin: 18px 0;
+            font-size: 13px;
+            color: #F5DDBD;
+        }
 
-.key {
-    display: inline-block;
-    padding: 0 9px;
-    border: 1px solid #486071;
-    border-bottom-width: 3px;
-    border-radius: 4px;
-    color: var(--green);
-    direction: ltr;
-    font-weight: bold;
-}
+        /* Lists */
 
-.social {
-    padding: 18px 20px;
-    text-align: center;
-    margin-top: 24px;
-}
+        ul {
+            padding-right: 25px;
+            margin: 10px 0 15px;
+        }
 
-.footer {
-    margin-top: 20px;
-    text-align: center;
-    color: #7F8D9B;
-    font-size: 12px;
-}
+        li {
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
 
-@media(max-width:600px) {
-    body {
-        padding: 20px 12px;
-        font-size: 14px;
-    }
+        /* Keyboard */
 
-    .intro, .toc, .panel, .social {
-        padding: 15px;
-    }
+        .key {
+            display: inline-block;
+            direction: ltr;
+            color: var(--green);
+            background: #0B151D;
+            border: 1px solid #28513F;
+            border-radius: 5px;
+            padding: 0 9px;
+            font-weight: 700;
+        }
 
-    .section-title {
-        font-size: 19px;
-    }
-}
-</style>
+        /* Highlight */
+
+        .highlight {
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        /* Footer */
+
+        footer {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 20px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        footer .footer-title {
+            color: var(--green);
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .logo {
+                font-size: 32px;
+            }
+
+            .section {
+                padding: 17px;
+            }
+
+            .section h2 {
+                font-size: 19px;
+            }
+
+            .intro {
+                padding: 17px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-<main class="page">
 
-<header>
-    <h1 class="brand">GAD CPS</h1>
-    <p class="subtitle">راهنمای نصب، آشنایی و استفاده از اتو کلیکر</p>
-</header>
+<div class="container">
 
-<section class="intro">
-    <h2>به راهنمای GAD CPS خوش آمدید</h2>
-    <p>
-        در این راهنما با نحوه اجرای برنامه، بخش‌های مختلف آن و روش
-        استفاده از اتو کلیکر آشنا می‌شوید. همچنین نکات مهمی درباره
-        هشدارهای احتمالی ویندوز و استفاده از برنامه در ماینکرفت
-        توضیح داده شده است.
-    </p>
-    <p class="muted">
-        برای دسترسی سریع، از فهرست زیر بخش موردنظرتان را انتخاب کنید.
-    </p>
-</section>
+    <!-- Header -->
 
-<nav class="toc">
-    <h2>فهرست مطالب</h2>
-    <ol>
-        <li><a href="#run">اجرای برنامه و بررسی هشدارهای ویندوز</a></li>
-        <li><a href="#features">آشنایی با بخش‌های برنامه</a></li>
-        <li><a href="#minecraft">استفاده از GAD CPS در ماینکرفت</a></li>
-        <li><a href="#smart">قابلیت‌های هوشمند</a></li>
-        <li><a href="#caution">نکات و محدودیت‌های استفاده</a></li>
-    </ol>
-</nav>
+    <header>
+        <div class="logo">Gad Cps</div>
+        <div class="subtitle">
+            ابزار کلیک خودکار برای بازی
+            <span>|</span>
+            CPS
+        </div>
+    </header>
 
-<section class="section" id="run">
+    <!-- Introduction -->
 
-<h2 class="section-title">
-    <span class="num">۱</span>
-    اجرای برنامه و بررسی هشدارهای ویندوز
-</h2>
+    <div class="intro">
+        <h2>راهنمای استفاده از GAD CPS</h2>
 
-<p>
-    پس از اجرای GAD CPS ممکن است برنامه بدون مشکل باز شود؛
-    اما در بعضی نسخه‌های ویندوز، به‌ویژه ویندوز ۱۰،
-    احتمال دارد پیام هشدار امنیتی نمایش داده شود.
-</p>
+        <p>
+            شما در این راهنما یاد می‌گیرید که چطور از برنامه استفاده کنید
+            و چطور آن را فعال یا غیرفعال کنید.
+            ابتدا به جزئیات زیر می‌پردازیم:
+        </p>
 
-<figure class="media">
-    <img src="imges/i1.png" alt="هشدار امنیتی ویندوز">
-    <figcaption>نمونه‌ای از هشدار احتمالی ویندوز</figcaption>
-</figure>
+        <div class="topics">
+            <span class="topic">نحوه اجرای برنامه</span>
+            <span class="topic">جزئیات برنامه</span>
+            <span class="topic">استفاده از برنامه</span>
+            <span class="topic">هشدارهای برنامه</span>
+        </div>
+    </div>
 
-<div class="panel">
-    <h3>چرا این هشدار نمایش داده می‌شود؟</h3>
-    <p>
-        یکی از علت‌های احتمالی نمایش چنین پیامی این است که فایل
-        اجرایی برنامه امضای دیجیتال شناخته‌شده‌ای ندارد.
-        در این شرایط، ویندوز ممکن است درباره ناشر فایل یا ایمنی
-        آن هشدار بدهد.
-    </p>
-    <p>
-        نمایش هشدار به‌تنهایی ثابت نمی‌کند که فایل آلوده است؛
-        همان‌طور که نبود هشدار نیز امن بودن قطعی فایل را تضمین نمی‌کند.
-    </p>
+    <!-- Section 1 -->
+
+    <section class="section">
+
+        <h2>1. نحوه اجرای برنامه و مشکلات اجرا</h2>
+
+        <p>
+            اول از همه باید بگویم که ممکن است بعد از کلیک روی برنامه و اجرای آن،
+            با یک ارور روبه‌رو شوید؛ البته ممکن است این ارور برای شما نمایش داده نشود.
+        </p>
+
+        <p>
+            اما اگر با ارور روبه‌رو شدید، جای نگرانی نیست.
+            در اینجا راهکارهایی داریم که می‌توانند به شما در رفع این مشکل کمک کنند.
+        </p>
+
+        <p>
+            اگر ویندوز شما 10 باشد، ممکن است با چنین اروری روبه‌رو شوید:
+        </p>
+
+        <figure class="image-box">
+            <img src="imges/i1.png" alt="خطای احتمالی هنگام اجرای برنامه">
+            <figcaption>تصویر 1 - خطای احتمالی هنگام اجرای برنامه</figcaption>
+        </figure>
+
+        <p>
+            دلیل نمایش این ارور می‌تواند این باشد که آنتی‌ویروس،
+            برنامه را به‌عنوان یک برنامه ناشناس یا مشکوک شناسایی کرده است.
+            یکی از دلایل احتمالی این موضوع، نداشتن امضای دیجیتال برنامه است.
+        </p>
+
+        <p>
+            این هشدار به‌تنهایی به معنی ویروسی بودن برنامه نیست؛
+            اما برای اطمینان از امنیت فایل، همیشه آن را فقط از منبع معتبر دریافت کنید.
+        </p>
+
+        <p>
+            برای ادامه اجرای برنامه، در صورتی که از منبع فایل اطمینان دارید،
+            می‌توانید مراحل زیر را دنبال کنید.
+            ابتدا روی گزینه‌ای که در تصویر مشخص شده است کلیک کنید:
+        </p>
+
+        <figure class="image-box">
+            <img src="imges/i2.png" alt="مرحله اول رفع هشدار ویندوز">
+            <figcaption>تصویر 2 - مرحله اول</figcaption>
+        </figure>
+
+        <p>
+            وقتی روی این گزینه کلیک کنید، یک دکمه برای شما ظاهر می‌شود.
+            باید روی آن کلیک کنید؛ مانند تصویر زیر:
+        </p>
+
+        <figure class="image-box">
+            <img src="imges/i3.png" alt="مرحله دوم رفع هشدار ویندوز">
+            <figcaption>تصویر 3 - مرحله دوم</figcaption>
+        </figure>
+
+        <p>
+            با انتخاب گزینه مشخص‌شده، در صورت تأیید ویندوز،
+            برنامه اجرا می‌شود و می‌توانید از امکانات آن استفاده کنید.
+            تصویر محیط برنامه نیز به شکل زیر است:
+        </p>
+
+        <figure class="image-box">
+            <img src="imges/i4.png" alt="محیط اصلی برنامه GAD CPS">
+            <figcaption>تصویر 4 - محیط اصلی برنامه</figcaption>
+        </figure>
+
+    </section>
+
+    <!-- Section 2 -->
+
+    <section class="section">
+
+        <h2>2. آشنایی با جزئیات برنامه</h2>
+
+        <p>
+            اکنون شما در صفحه اصلی برنامه هستید و می‌توانید از امکانات آن استفاده کنید.
+        </p>
+
+        <figure class="image-box">
+            <img src="imges/i4.png" alt="صفحه اصلی برنامه">
+            <figcaption>تصویر 5 - صفحه اصلی برنامه</figcaption>
+        </figure>
+
+        <p>
+            بیایید به یکی از مهم‌ترین نکات برنامه بپردازیم:
+            شما می‌توانید مقدار <strong>CPS</strong> دلخواه خود را
+            به‌صورت مستقیم از <strong>1 تا 1000</strong> تنظیم کنید.
+        </p>
+
+        <p>
+            در این قسمت می‌توانید مقدار سی‌پی‌اس دلخواه خود را وارد کنید:
+        </p>
+
+        <figure class="image-box">
+            <img src="imges/t1.png" alt="بخش تنظیم CPS">
+            <figcaption>تصویر 6 - تنظیم مقدار CPS</figcaption>
+        </figure>
+
+        <p>
+            دو گزینه دیگر با نام‌های <span class="highlight">راست کلیک</span>
+            و <span class="highlight">چپ کلیک</span> نیز وجود دارند.
+            این گزینه‌ها صرفاً برای زیبایی برنامه طراحی شده‌اند
+            و کارایی مستقلی ندارند.
+        </p>
+
+        <p>
+            شما می‌توانید برنامه را با کلید <span class="key">F1</span>
+            فعال کنید و برای غیرفعال کردن آن نیز دوباره همین کلید را فشار دهید.
+        </p>
+
+        <p>
+            همچنین اگر می‌خواهید برنامه را به‌صورت دستی روشن یا خاموش کنید،
+            می‌توانید روی دکمه زیر در محیط برنامه کلیک کنید:
+        </p>
+
+        <figure class="image-box">
+            <img src="imges/t2.png" alt="دکمه فعال و غیرفعال کردن اتو کلیکر">
+            <figcaption>تصویر 7 - دکمه فعال و غیرفعال کردن برنامه</figcaption>
+        </figure>
+
+        <p>
+            در آخر، شما می‌توانید ما را در شبکه‌های اجتماعی دنبال کنید
+            تا از اخبار و به‌روزرسانی‌های برنامه باخبر باشید:
+        </p>
+
+        <figure class="image-box">
+            <img src="imges/t3.png" alt="شبکه‌های اجتماعی برنامه">
+            <figcaption>تصویر 8 - شبکه‌های اجتماعی</figcaption>
+        </figure>
+
+    </section>
+
+    <!-- Section 3 -->
+
+    <section class="section">
+
+        <h2>3. نحوه استفاده از برنامه</h2>
+
+        <p>
+            شما می‌توانید از این برنامه در بازی Minecraft استفاده کنید.
+            نحوه استفاده از آن به این صورت است:
+        </p>
+
+        <p>
+            وقتی وارد بازی شدید، می‌توانید با زدن دکمه
+            <span class="key">F1</span>
+            اتو کلیکر را فعال کنید و با زدن مجدد همین دکمه،
+            آن را غیرفعال کنید.
+        </p>
+
+        <p>
+            همچنین جالب است بدانید که در بازی، با استفاده از کلیک چپ یا راست
+            می‌توانید از قابلیت کلیک خودکار مربوط به آن استفاده کنید.
+        </p>
+
+        <ul>
+            <li>
+                با استفاده از کلیک راست می‌توانید کارهایی مانند خوردن غذا را انجام دهید.
+            </li>
+
+            <li>
+                با نگه داشتن کلیک راست، کلیک خودکار راست فعال می‌ماند.
+            </li>
+
+            <li>
+                با نگه داشتن کلیک چپ می‌توانید کارهایی مانند کندن بلاک‌ها را انجام دهید.
+            </li>
+        </ul>
+
+        <h3>ویژگی‌های خاص اتو کلیکر</h3>
+
+        <p>
+            یکی از خاص‌ترین ویژگی‌هایی که این اتو کلیکر را متمایز می‌کند،
+            هوشمند بودن آن است.
+        </p>
+
+        <p>
+            برای مثال، اگر در Minecraft وارد بخش Inventory شوید،
+            اتو کلیکر به‌صورت خودکار غیرفعال می‌شود و وقتی از آن خارج شوید،
+            دوباره فعال خواهد شد.
+        </p>
+
+        <p>
+            اگر وارد منوی تنظیمات بازی نیز شوید، اتو کلیکر غیرفعال می‌شود.
+            با خارج شدن از این بخش و ادامه بازی، دوباره فعال خواهد شد.
+        </p>
+
+        <div class="note">
+            این ویژگی‌ها برای راحت‌تر شدن کار شما و جلوگیری از کلیک‌های
+            ناخواسته هنگام استفاده از منوهای بازی طراحی شده‌اند.
+        </div>
+
+    </section>
+
+    <!-- Section 4 -->
+
+    <section class="section">
+
+        <h2>4. هشدارها و تضمین برنامه</h2>
+
+        <p>
+            در این قسمت باید هشدارهایی را بیان کنیم که ممکن است هنگام استفاده
+            از اتو کلیکر در بازی برای شما مشکل ایجاد کنند.
+        </p>
+
+        <p>
+            ما هیچ تضمینی نمی‌کنیم که با فعال کردن اتو کلیکر در سرورها بن شوید یا خیر.
+            قوانین هر سرور ممکن است متفاوت باشد و استفاده از اتو کلیکر
+            می‌تواند در بعضی سرورها خلاف قوانین باشد.
+        </p>
+
+        <div class="warning">
+            توجه داشته باشید که هیچ مقدار CPS مشخصی، حتی مقدار 15،
+            تضمین نمی‌کند که در سرورها بن نشوید.
+            قبل از استفاده، قوانین سرور موردنظر خود را بررسی کنید.
+        </div>
+
+        <p>
+            همچنین تضمینی وجود ندارد که هنگام استفاده از برنامه،
+            هیچ مشکلی برای سیستم یا بازی شما پیش نیاید.
+        </p>
+
+        <p>
+            برای مثال، ممکن است با مشکلاتی مانند موارد زیر روبه‌رو شوید:
+        </p>
+
+        <ul>
+            <li>افزایش پینگ در بازی</li>
+            <li>افزایش میزان استفاده از CPU</li>
+            <li>افزایش میزان استفاده از کارت گرافیک</li>
+            <li>مصرف بیشتر منابع سیستم به دلیل تعداد زیاد کلیک‌ها</li>
+        </ul>
+
+        <p>
+            بنابراین هنگام استفاده از برنامه، مقدار CPS را با توجه به نیاز
+            خود و توانایی سیستم تنظیم کنید.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        <div class="footer-title">GAD CPS</div>
+        <p>ممنون از اینکه از برنامه ما استفاده می‌کنید.</p>
+        <p>راهنمای استفاده از برنامه GAD CPS</p>
+    </footer>
+
 </div>
 
-<div class="warning">
-    <strong>نکته امنیتی:</strong>
-    فقط زمانی اجرای فایل را ادامه دهید که آن را از منبع رسمی
-    و قابل‌اعتماد دریافت کرده‌اید و از اصالت آن مطمئن هستید.
-    در صورت تردید، فایل را اجرا نکنید و ابتدا آن را با ابزار
-    امنیتی ویندوز یا یک آنتی‌ویروس معتبر بررسی کنید.
-</div>
-
-<p>
-    تصاویر زیر نمونه مراحل موجود در راهنمای اولیه هستند.
-    ظاهر پیام‌ها ممکن است با نسخه ویندوز شما متفاوت باشد.
-</p>
-
-<figure class="media">
-    <img src="imges/i2.png" alt="مرحله دوم اجرای برنامه">
-    <figcaption>مرحله نمایش گزینه‌های بیشتر</figcaption>
-</figure>
-
-<figure class="media">
-    <img src="imges/i3.png" alt="تأیید اجرای برنامه">
-    <figcaption>مرحله تأیید اجرای فایل</figcaption>
-</figure>
-
-<p>
-    پس از عبور ایمن از پیام‌های تأیید، در صورت معتبر بودن فایل،
-    پنجره اصلی GAD CPS باز می‌شود.
-</p>
-
-<figure class="media">
-    <img src="imges/i4.png" alt="پنجره اصلی GAD CPS">
-    <figcaption>نمای اصلی برنامه GAD CPS</figcaption>
-</figure>
-
-</section>
-
-<section class="section" id="features">
-
-<h2 class="section-title">
-    <span class="num">۲</span>
-    آشنایی با بخش‌های برنامه
-</h2>
-
-<p>
-    در صفحه اصلی برنامه، مقدار سرعت کلیک و وضعیت اتو کلیکر
-    نمایش داده می‌شود.
-</p>
-
-<figure class="media">
-    <img src="imges/i4.png" alt="صفحه اصلی برنامه">
-    <figcaption>صفحه اصلی GAD CPS</figcaption>
-</figure>
-
-<div class="panel">
-    <h3>تنظیم سرعت کلیک (CPS)</h3>
-    <p>
-        مهم‌ترین بخش برنامه، تنظیم سرعت کلیک است.
-        می‌توانید مقدار CPS دلخواهتان را در بازه ۱ تا ۱۰۰۰ انتخاب کنید.
-        CPS مخفف Clicks Per Second است و تعداد کلیک‌ها در هر ثانیه
-        را نشان می‌دهد.
-    </p>
-
-    <figure class="media">
-        <img src="imges/t1.png" alt="تنظیم CPS">
-        <figcaption>بخش تنظیم سرعت کلیک</figcaption>
-    </figure>
-</div>
-
-<div class="panel">
-    <h3>گزینه‌های کلیک چپ و راست</h3>
-    <p>
-        گزینه‌های «کلیک چپ» و «کلیک راست» در رابط فعلی برای نمایش
-        و تکمیل ظاهر برنامه قرار گرفته‌اند و مطابق توضیحات این نسخه،
-        تنظیم مستقل یا عملکرد جداگانه‌ای ندارند.
-    </p>
-</div>
-
-<div class="panel">
-    <h3>روشن و خاموش کردن اتو کلیکر</h3>
-    <p>
-        برای فعال یا غیرفعال کردن اتو کلیکر می‌توانید از کلید میانبر
-        <span class="key">F1</span>
-        استفاده کنید.
-        هر بار فشردن این کلید، وضعیت برنامه را بین روشن و خاموش
-        تغییر می‌دهد.
-    </p>
-
-    <figure class="media">
-        <img src="imges/t2.png" alt="دکمه فعال‌سازی">
-        <figcaption>دکمه فعال‌سازی اتو کلیکر</figcaption>
-    </figure>
-</div>
-
-<p>
-    برای مشاهده راهنماهای بیشتر و دریافت خبرهای مربوط به برنامه،
-    می‌توانید از لینک‌های شبکه‌های اجتماعی استفاده کنید.
-</p>
-
-<figure class="media">
-    <img src="imges/t3.png" alt="شبکه‌های اجتماعی">
-    <figcaption>راه‌های ارتباطی و شبکه‌های اجتماعی</figcaption>
-</figure>
-
-</section>
-
-<section class="section" id="minecraft">
-
-<h2 class="section-title">
-    <span class="num">۳</span>
-    استفاده از GAD CPS در ماینکرفت
-</h2>
-
-<p>
-    می‌توانید از GAD CPS هنگام بازی ماینکرفت استفاده کنید.
-    پس از ورود به بازی، با فشردن کلید
-    <span class="key">F1</span>
-    اتو کلیکر را فعال کنید و با فشردن دوباره همان کلید،
-    آن را غیرفعال کنید.
-</p>
-
-<div class="panel">
-    <h3>نحوه استفاده از کلیک‌ها</h3>
-
-    <ul class="steps">
-        <li>
-            <strong>کلیک چپ:</strong>
-            برای کارهایی مانند ضربه زدن یا شکستن بلاک‌ها.
-        </li>
-
-        <li>
-            <strong>کلیک راست:</strong>
-            برای کارهایی مانند استفاده از آیتم‌ها یا غذا خوردن.
-        </li>
-
-        <li>
-            <strong>نگه‌داشتن دکمه ماوس:</strong>
-            در موقعیت‌هایی که بازی از نگه‌داشتن کلیک پشتیبانی
-            می‌کند، می‌توانید برای ادامه عمل موردنظر از آن استفاده کنید.
-        </li>
-    </ul>
-</div>
-
-<p class="muted">
-    عملکرد دقیق کلیک‌ها به تنظیمات کنترل بازی، نسخه ماینکرفت
-    و شرایط سروری که در آن بازی می‌کنید بستگی دارد.
-</p>
-
-</section>
-
-<section class="section" id="smart">
-
-<h2 class="section-title">
-    <span class="num">۴</span>
-    قابلیت‌های هوشمند
-</h2>
-
-<p>
-    یکی از قابلیت‌های کاربردی GAD CPS، مدیریت خودکار فعالیت کلیک
-    در بعضی بخش‌های ماینکرفت است.
-</p>
-
-<p>
-    طبق عملکرد توضیح‌داده‌شده برای برنامه، هنگام ورود به بخش‌هایی
-    مانند اینونتوری یا منوی تنظیمات، اتو کلیکر به‌طور موقت متوقف
-    می‌شود و پس از خروج از آن بخش‌ها، فعالیت آن دوباره از سر گرفته
-    می‌شود.
-</p>
-
-<div class="note">
-    این قابلیت برای کاهش کلیک‌های ناخواسته هنگام کار با منوها
-    طراحی شده است. رفتار آن ممکن است با توجه به نسخه بازی
-    یا شرایط اجرای برنامه متفاوت باشد.
-</div>
-
-</section>
-
-<section class="section" id="caution">
-
-<h2 class="section-title">
-    <span class="num">۵</span>
-    نکات و محدودیت‌های استفاده
-</h2>
-
-<p>
-    پیش از استفاده از اتو کلیکر، به‌خصوص در سرورهای آنلاین،
-    قوانین همان سرور را بررسی کنید.
-    استفاده از ابزارهای خودکار در بعضی سرورها مجاز نیست و
-    ممکن است باعث محدودیت یا مسدود شدن حساب کاربری شود.
-</p>
-
-<div class="warning">
-    <strong>توجه مهم:</strong>
-    هیچ مقدار CPS مشخصی، از جمله ۱۵، تضمین نمی‌کند که در یک
-    سرور مسدود نشوید. تصمیم‌گیری درباره مجاز بودن اتو کلیکر
-    و برخورد با آن به قوانین و سیستم‌های تشخیص همان سرور بستگی دارد.
-</div>
-
-<p>
-    همچنین اجرای کلیک‌های پیاپی با سرعت بالا ممکن است مصرف منابع
-    سیستم را افزایش دهد یا روی عملکرد بازی و پاسخ‌گویی رایانه
-    تأثیر بگذارد.
-</p>
-
-<p>
-    در صورت مشاهده افت عملکرد، مقدار CPS را کاهش دهید
-    یا برنامه را غیرفعال کنید.
-</p>
-
-</section>
-
-<section class="social">
-    <h2>همراه GAD CPS باشید</h2>
-    <p>
-        برای اطلاع از به‌روزرسانی‌ها، آموزش‌ها و خبرهای برنامه،
-        شبکه‌های اجتماعی معرفی‌شده در صفحه اصلی را دنبال کنید.
-    </p>
-</section>
-
-<footer class="footer">
-    GAD CPS — راهنمای استفاده از برنامه
-</footer>
-
-</main>
 </body>
 </html>
