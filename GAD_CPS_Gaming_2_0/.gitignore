@@ -1,9 +1,0 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.build_env/
-build/
-dist/
-iconapp/gadcpsicon.ico
-Gad Cps.exe
